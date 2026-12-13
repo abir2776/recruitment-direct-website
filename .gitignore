@@ -13,3 +13,4 @@ node_modules/
 # deploy secrets
 .deploy.local
 .env.deploy.local
+.jobadder-token.json
