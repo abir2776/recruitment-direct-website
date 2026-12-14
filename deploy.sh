@@ -4,7 +4,7 @@
 #
 # Local (gitignored) config, never committed:
 #   .deploy.local        DEPLOY_HOST, DEPLOY_USER, DEPLOY_PASSWORD (optional if SSH key is set up)
-#   .env.deploy.local    env vars written to the server's .env
+#   .env.deploy.local    env vars written to the server's .env.local (gitignored, so git reset keeps it)
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -27,7 +27,7 @@ fi
 [ -f .env.deploy.local ] || { echo "Missing .env.deploy.local"; exit 1; }
 
 echo "==> Uploading env"
-"${SCP[@]}" .env.deploy.local "$TARGET:$APP_DIR/.env"
+"${SCP[@]}" .env.deploy.local "$TARGET:$APP_DIR/.env.local"
 
 echo "==> Deploying on $DEPLOY_HOST"
 "${SSH[@]}" "$TARGET" bash -s <<REMOTE
