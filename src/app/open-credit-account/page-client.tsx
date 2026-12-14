@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -29,8 +29,98 @@ const SECTORS = [
   "Property & Real Estate",
 ];
 
+interface CompanyMatch {
+  name: string;
+  number: string;
+  status: string;
+  address: string;
+  street: string;
+  city: string;
+  county: string;
+  postcode: string;
+  countryCode: string;
+}
+
 export default function OpenCreditAccountPage() {
   const [submitting, setSubmitting] = useState(false);
+
+  // Company search: lists Companies House matches as the name is typed.
+  const formRef = useRef<HTMLFormElement>(null);
+  const [companyQuery, setCompanyQuery] = useState("");
+  const [matches, setMatches] = useState<CompanyMatch[]>([]);
+  const [listOpen, setListOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(-1);
+  const [searching, setSearching] = useState(false);
+  const [selectedCompany, setSelectedCompany] = useState<CompanyMatch | null>(null);
+
+  useEffect(() => {
+    const q = companyQuery.trim();
+    if (selectedCompany || q.length < 2) {
+      setMatches([]);
+      setSearching(false);
+      return;
+    }
+    const ctrl = new AbortController();
+    setSearching(true);
+    const timer = window.setTimeout(async () => {
+      try {
+        const res = await fetch(`/api/company-search?q=${encodeURIComponent(q)}`, {
+          signal: ctrl.signal,
+        });
+        const body = await res.json();
+        setMatches(Array.isArray(body.items) ? body.items : []);
+        setActiveIndex(-1);
+        setListOpen(true);
+      } catch {
+        /* typing on, or search unavailable: the form still works by hand */
+      } finally {
+        if (!ctrl.signal.aborted) setSearching(false);
+      }
+    }, 250);
+    return () => {
+      ctrl.abort();
+      window.clearTimeout(timer);
+    };
+  }, [companyQuery, selectedCompany]);
+
+  const pickCompany = (c: CompanyMatch) => {
+    const form = formRef.current;
+    const set = (name: string, value: string) => {
+      const el = form?.elements.namedItem(name) as HTMLInputElement | null;
+      if (!el) return;
+      el.value = value;
+      el.classList.remove("field-error");
+      if (el.nextElementSibling?.classList.contains("field-error-msg")) {
+        el.nextElementSibling.remove();
+      }
+    };
+    setCompanyQuery(c.name);
+    set("street", c.street);
+    set("city", c.city);
+    set("state", c.county);
+    set("postalCode", c.postcode);
+    set("countryCode", c.countryCode || "GB");
+    set("company_registration_number", c.number);
+    setSelectedCompany(c);
+    setListOpen(false);
+    setMatches([]);
+  };
+
+  const onCompanyKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (!listOpen || matches.length === 0) return;
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setActiveIndex((i) => (i + 1) % matches.length);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setActiveIndex((i) => (i <= 0 ? matches.length - 1 : i - 1));
+    } else if (e.key === "Enter" && activeIndex >= 0) {
+      e.preventDefault();
+      pickCompany(matches[activeIndex]);
+    } else if (e.key === "Escape") {
+      setListOpen(false);
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -162,6 +252,8 @@ export default function OpenCreditAccountPage() {
         return;
       }
       form.reset();
+      setCompanyQuery("");
+      setSelectedCompany(null);
       toast.success("Application received", {
         description:
           "Thank you. Our team will review your details and contact you shortly.",
@@ -189,16 +281,75 @@ export default function OpenCreditAccountPage() {
               Complete the form below and our team will review your application.
             </p>
 
-            <form id="creditAccountForm" onSubmit={handleSubmit} noValidate>
+            <form id="creditAccountForm" ref={formRef} onSubmit={handleSubmit} noValidate>
               {/* STEP 1 */}
               <div className="form-card">
                 <h2>Step 1 — Registered Office Address</h2>
-                <input
-                  type="text"
-                  name="company_registered_name"
-                  placeholder="Company Registered Name *"
-                  required
-                />
+                <div className="company-search">
+                  <input
+                    type="text"
+                    name="company_registered_name"
+                    placeholder="Company Registered Name * (start typing to search)"
+                    required
+                    autoComplete="off"
+                    role="combobox"
+                    aria-autocomplete="list"
+                    aria-expanded={listOpen && matches.length > 0}
+                    aria-controls="company-matches"
+                    aria-activedescendant={
+                      activeIndex >= 0 ? `company-match-${activeIndex}` : undefined
+                    }
+                    value={companyQuery}
+                    onChange={(e) => {
+                      setCompanyQuery(e.target.value);
+                      setSelectedCompany(null);
+                    }}
+                    onKeyDown={onCompanyKeyDown}
+                    onFocus={() => matches.length && setListOpen(true)}
+                    onBlur={() => window.setTimeout(() => setListOpen(false), 150)}
+                  />
+                  {searching && <span className="company-searching">Searching…</span>}
+                  {listOpen && matches.length > 0 && (
+                    <ul id="company-matches" role="listbox" className="company-matches">
+                      {matches.map((c, i) => (
+                        <li
+                          key={c.number}
+                          id={`company-match-${i}`}
+                          role="option"
+                          aria-selected={i === activeIndex}
+                          className={i === activeIndex ? "active" : undefined}
+                          onMouseDown={(e) => {
+                            e.preventDefault();
+                            pickCompany(c);
+                          }}
+                          onMouseEnter={() => setActiveIndex(i)}
+                        >
+                          <span className="match-name">{c.name}</span>
+                          <span className="match-meta">
+                            {c.number}
+                            {c.status && (
+                              <span
+                                className={`match-status ${c.status === "active" ? "ok" : "warn"}`}
+                              >
+                                {c.status}
+                              </span>
+                            )}
+                          </span>
+                          <span className="match-address">{c.address}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+                {selectedCompany && (
+                  <p className="company-picked">
+                    ✓ Company number {selectedCompany.number} and registered address filled in
+                    from Companies House.
+                    {selectedCompany.status && selectedCompany.status !== "active" && (
+                      <strong> Status: {selectedCompany.status}.</strong>
+                    )}
+                  </p>
+                )}
                 <input
                   type="text"
                   name="street"
@@ -424,6 +575,89 @@ export default function OpenCreditAccountPage() {
         @keyframes field-shake {
           25% { transform: translateX(-4px); }
           75% { transform: translateX(4px); }
+        }
+
+        /* COMPANY SEARCH */
+        .company-search {
+          position: relative;
+        }
+
+        .company-searching {
+          position: absolute;
+          right: 16px;
+          top: 17px;
+          font-size: 13px;
+          color: #777777;
+        }
+
+        .company-matches {
+          position: absolute;
+          z-index: 20;
+          top: calc(100% - 12px);
+          left: 0;
+          right: 0;
+          max-height: 340px;
+          overflow-y: auto;
+          margin: 0;
+          padding: 6px;
+          list-style: none;
+          background: #ffffff;
+          border: 1px solid #d4d4d4;
+          border-radius: 12px;
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .company-matches li {
+          display: grid;
+          gap: 2px;
+          padding: 10px 12px;
+          border-radius: 8px;
+          cursor: pointer;
+        }
+
+        .company-matches li.active {
+          background: #f2f2f2;
+        }
+
+        .match-name {
+          font-weight: 700;
+          color: #111111;
+        }
+
+        .match-meta {
+          display: flex;
+          gap: 8px;
+          align-items: center;
+          font-size: 13px;
+          color: #555555;
+        }
+
+        .match-status {
+          padding: 1px 8px;
+          border-radius: 999px;
+          font-size: 12px;
+          text-transform: capitalize;
+        }
+
+        .match-status.ok {
+          background: #e8f6ee;
+          color: #16794a;
+        }
+
+        .match-status.warn {
+          background: #fdf0e1;
+          color: #9a5b0f;
+        }
+
+        .match-address {
+          font-size: 13px;
+          color: #777777;
+        }
+
+        .company-picked {
+          margin: -6px 0 15px;
+          font-size: 14px;
+          color: #16794a;
         }
 
         .field-label {
