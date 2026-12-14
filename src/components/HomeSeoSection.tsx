@@ -49,7 +49,7 @@ export const HOME_FAQS = [
   {
     question: "Which accreditations does Recruitment Direct UK hold?",
     answer:
-      "We are a REC Corporate Member, ISO 9001 certified and Constructionline Gold accredited, and we have been supplying staff since 2006.",
+      "We are a REC Corporate Member and ISO 9001 certified. We have been supplying staff since 2006.",
   },
 ];
 
@@ -65,7 +65,7 @@ export default function HomeSeoSection() {
             Recruitment Direct UK Ltd is a Scottish recruitment agency based in Linlithgow, supplying temporary, contract and permanent staff to employers across Scotland and the rest of the UK since 2006. We help construction teams hire skilled trades and site managers, arrange shift cover in facilities and place engineering and technical staff on longer assignments.
           </p>
           <p>
-            Tell us the role, site location, start date and how many people you need. Our recruitment team will discuss availability, skills and rates. We hold REC Corporate Membership, ISO 9001 and Constructionline Gold.
+            Tell us the role, site location, start date and how many people you need. Our recruitment team will discuss availability, skills and rates. We hold REC Corporate Membership and ISO 9001 certification.
           </p>
         </div>
 

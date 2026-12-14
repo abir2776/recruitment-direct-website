@@ -83,7 +83,7 @@ const faqSchema = {
       name: "Is Recruitment Direct UK accredited?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. Recruitment Direct UK holds REC Corporate Membership, ISO 9001:2015 certification, Constructionline Gold and Cyber Essentials accreditation.",
+        text: "Yes. Recruitment Direct UK holds REC Corporate Membership, ISO 9001:2015 certification and Cyber Essentials accreditation.",
       },
     },
     {
@@ -310,7 +310,7 @@ export default function TalentAcquisitionConsultancyPage() {
               Accredited and Compliant
             </h2>
             <p className="max-w-[760px] leading-relaxed">
-              Recruitment Direct UK holds REC Corporate Membership, ISO 9001:2015 certification, Constructionline Gold and Cyber Essentials accreditation. These are independent points of assurance that our compliance and quality standards have already been through external scrutiny before you engage us. See the full detail on our{" "}
+              Recruitment Direct UK holds REC Corporate Membership, ISO 9001:2015 certification and Cyber Essentials accreditation. These are independent points of assurance that our compliance and quality standards have already been through external scrutiny before you engage us. See the full detail on our{" "}
               <Link href="/accreditations" className="text-[#121212] underline decoration-[#0A7CFF] underline-offset-2 hover:text-[#0A7CFF]">
                 accreditations
               </Link>{" "}
@@ -333,9 +333,6 @@ export default function TalentAcquisitionConsultancyPage() {
               </span>
               <span className="border border-[#e7e5df] rounded-lg px-4 py-2.5 text-[13.5px] font-semibold text-[#121212] bg-white">
                 ISO 9001:2015
-              </span>
-              <span className="border border-[#e7e5df] rounded-lg px-4 py-2.5 text-[13.5px] font-semibold text-[#121212] bg-white">
-                Constructionline Gold
               </span>
               <span className="border border-[#e7e5df] rounded-lg px-4 py-2.5 text-[13.5px] font-semibold text-[#121212] bg-white">
                 Cyber Essentials
@@ -390,7 +387,7 @@ export default function TalentAcquisitionConsultancyPage() {
                   <span className="text-[#c9ced6] text-2xl font-light leading-none hidden group-open:inline">&minus;</span>
                 </summary>
                 <p className="mt-3 max-w-[720px] text-[#444444] leading-relaxed">
-                  Yes. Recruitment Direct UK holds REC Corporate Membership, ISO 9001:2015 certification, Constructionline Gold and Cyber Essentials accreditation.
+                  Yes. Recruitment Direct UK holds REC Corporate Membership, ISO 9001:2015 certification and Cyber Essentials accreditation.
                 </p>
               </details>
 

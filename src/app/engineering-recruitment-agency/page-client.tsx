@@ -99,7 +99,6 @@ export default function EngineeringAgencyPage() {
               </div>
 
               <div className="mt-8 flex flex-wrap gap-3 text-slate-500 text-xs font-semibold">
-                <span className="bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-100">Constructionline Gold</span>
                 <span className="bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-100">ISO 9001 Certified</span>
                 <span className="bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-100">REC Member</span>
                 <span className="bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-100">Cyber Essentials Certified</span>

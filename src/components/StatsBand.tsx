@@ -13,7 +13,6 @@ const STATS: { value: number; suffix: string; label: string; fixed?: boolean }[]
 ];
 
 const BADGES = [
-  "Constructionline Gold",
   "REC Corporate Member",
   "ISO 9001:2015 Certified",
   "Cyber Essentials Certified",

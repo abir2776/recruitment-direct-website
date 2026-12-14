@@ -219,45 +219,6 @@ export default function AccreditationsPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               
-              {/* Constructionline Gold */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center gap-4 mb-6">
-                    <div className="w-14 h-14 rounded-xl bg-gray-50 flex items-center justify-center p-2 flex-shrink-0">
-                      <img
-                        src="/assets/compliance/constructionline-gold.png"
-                        alt="Constructionline Gold"
-                        className="max-h-full max-w-full object-contain"
-                      />
-                    </div>
-                    <div>
-                      <h3 className="text-xl font-bold font-heading">Constructionline Gold</h3>
-                      <span className="text-xs text-muted-dark">Gold Member | No: 1324569</span>
-                    </div>
-                  </div>
-                  <p className="text-sm text-muted-dark mb-6 leading-relaxed">
-                    Constructionline Gold supports our position as a trusted supplier for clients operating in construction, public sector, facilities management, maintenance and site-based environments.
-                    It helps demonstrate that RDUK has been assessed against recognised supplier standards and provides clients with additional confidence when appointing a recruitment partner.
-                  </p>
-                </div>
-                <div>
-                  <a
-                    href="/certificates/constructionline-gold-1324569.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-outline-dark w-full text-center"
-                  >
-                    <span>View Constructionline Gold Certificate</span>
-                    <ExternalLink className="w-4 h-4 flex-shrink-0" />
-                  </a>
-                </div>
-              </motion.div>
-
               {/* Cyber Essentials */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}

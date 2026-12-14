@@ -116,11 +116,7 @@ export default function RenewableEnergyAgencyPage() {
                 We maintain industry recognized accreditations to assure compliance, safety, and service quality across every placement:
               </p>
 
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
-                <div className="p-4 bg-slate-50 border border-slate-100 rounded-xl text-center">
-                  <CheckCircle2 className="w-6 h-6 text-[#0A7CFF] mx-auto mb-2" />
-                  <span className="text-slate-700 text-xs font-bold block">Constructionline Gold</span>
-                </div>
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-12">
                 <div className="p-4 bg-slate-50 border border-slate-100 rounded-xl text-center">
                   <Star className="w-6 h-6 text-[#0A7CFF] mx-auto mb-2" />
                   <span className="text-slate-700 text-xs font-bold block">ISO 9001 Certified</span>
