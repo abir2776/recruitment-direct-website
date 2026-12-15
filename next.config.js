@@ -165,6 +165,14 @@ const nextConfig = {
           { key: 'Permissions-Policy', value: 'camera=(), geolocation=(), payment=(), usb=()' },
         ],
       },
+      ...['/references', '/reference-check', '/api/reference-forms/:path*'].map(source => ({
+        source,
+        headers: [
+          { key: 'Cache-Control', value: 'private, no-store, max-age=0' },
+          { key: 'Referrer-Policy', value: 'no-referrer' },
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+        ],
+      })),
       {
         source: '/certificates/:all*(pdf)',
         headers: [

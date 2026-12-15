@@ -2,10 +2,13 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import Script from "next/script";
 import { ga4MeasurementId, readCookieConsent, saveCookieConsent, startEmployerAnalytics, trackEmployerContact, type CookieConsent } from "@/lib/employer-analytics";
 
 export default function CookieBanner() {
+  const pathname = usePathname();
+  const privateReference = pathname === "/references" || pathname === "/reference-check";
   const [consent, setConsent] = useState<CookieConsent | null | undefined>(undefined);
 
   useEffect(() => {
@@ -13,7 +16,7 @@ export default function CookieBanner() {
   }, []);
 
   useEffect(() => {
-    if (consent !== "accepted") return;
+    if (privateReference || consent !== "accepted") return;
     startEmployerAnalytics();
 
     function trackContactClick(event: MouseEvent) {
@@ -33,12 +36,14 @@ export default function CookieBanner() {
 
     document.addEventListener("click", trackContactClick, true);
     return () => document.removeEventListener("click", trackContactClick, true);
-  }, [consent]);
+  }, [consent, privateReference]);
 
   function chooseConsent(status: CookieConsent) {
     saveCookieConsent(status);
     setConsent(readCookieConsent() ?? "rejected");
   }
+
+  if (privateReference) return null;
 
   if (consent === "accepted") {
     return (
