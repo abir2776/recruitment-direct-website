@@ -29,6 +29,7 @@ export default function ScrollReveal() {
   const pathname = usePathname();
 
   useEffect(() => {
+    if (pathname === "/references" || pathname === "/reference-check") return;
     if (typeof window === "undefined" || !("IntersectionObserver" in window)) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 

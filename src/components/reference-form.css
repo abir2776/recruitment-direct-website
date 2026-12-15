@@ -1,0 +1,65 @@
+
+.rf-page{min-height:100vh;background:#eef1f6;padding:28px 12px 40px;font-family:Poppins,Inter,system-ui,sans-serif;color:#0e1726}
+.rf{max-width:800px;margin:0 auto;background:#fff;box-shadow:0 10px 40px #0e172618}
+.rf-strip{display:grid;grid-template-columns:62fr 24fr 9fr 5fr;height:7px}
+.rf-strip i:nth-child(1){background:#1f6feb}.rf-strip i:nth-child(2){background:#2ec4a0}.rf-strip i:nth-child(3){background:#f5a524}.rf-strip i:nth-child(4){background:#e5484d}
+.rf-in{padding:34px 44px 30px}
+.rf section{padding:0!important;margin:0!important;min-height:0!important}
+.rf-head{display:flex;align-items:center;gap:30px;margin-bottom:26px}
+.rf-head img{width:96px;height:96px;object-fit:contain}
+.rf-h1{font-size:32px!important;line-height:1.1!important;font-weight:800;margin:0;letter-spacing:-.01em}
+.rf-head p{margin:4px 0 0;color:#5b6575;font-size:14px}
+.rf-boxes{display:grid;grid-template-columns:repeat(2,1fr);border-top:4px solid #1f6feb;background:#f1f5fd;margin-bottom:24px}
+.rf-boxes div{padding:12px 18px;border-left:1px solid #dbe3f1}.rf-boxes div:first-child{border-left:0}
+.rf-boxes span{display:block;font-size:11px;letter-spacing:.06em;color:#5b6575}
+.rf-boxes b{display:block;font-size:17px;font-weight:700;margin-top:2px;word-break:break-word}
+.rf-note{font-size:14px;color:#3b4555;margin:0 0 22px;line-height:1.5}
+.rf-h2{font-size:18px!important;line-height:1.3!important;letter-spacing:0!important;font-weight:800;margin:26px 0 10px!important;padding-left:14px;border-left:5px solid #2ec4a0}
+.rf-rows>div{display:grid;grid-template-columns:34% 66%;gap:12px;align-items:center;padding:9px 14px;background:#f8fafc;border-bottom:1px solid #e6eaf0}
+.rf-rows dt{font-size:14px;font-weight:600}
+.rf-rows dt small{display:block;font-weight:400;font-size:11.5px;color:#6b7686;margin-top:2px}
+.rf-rows dd{margin:0}
+.rf-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rf-three{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rf-three>:first-child{grid-column:1/-1}
+.rf input[type=text],.rf input[type=email],.rf input[type=tel],.rf input[type=month],.rf textarea{width:100%;box-sizing:border-box;font:15px Poppins,Inter,system-ui,sans-serif;border:1px solid #d5dbe5;border-radius:8px;padding:10px 12px;min-height:44px;background:#fff;color:#0e1726}
+.rf input:focus,.rf textarea:focus{outline:none;border-color:#1f6feb;box-shadow:0 0 0 3px #1f6feb26}
+.rf .rf-in input.pre{background:#fffbea;border-color:#f1d27a}
+.rf-pills{display:grid;gap:8px}
+.rf-pills.c2{grid-template-columns:repeat(2,1fr)}.rf-pills.c3{grid-template-columns:repeat(3,1fr)}.rf-pills.c4{grid-template-columns:repeat(4,1fr)}.rf-pills.c5{grid-template-columns:repeat(3,1fr)}
+.rf-pills label{position:relative}
+.rf-pills input{position:absolute;opacity:0;inset:0}
+.rf-pills span{display:flex;align-items:center;justify-content:center;height:100%;box-sizing:border-box;text-align:center;border:1px solid #d5dbe5;border-radius:8px;padding:9px 4px;font-size:12px;line-height:1.2;font-weight:500;background:#fff;cursor:pointer;user-select:none}
+.rf-pills input:checked+span{background:#1f6feb;border-color:#1f6feb;color:#fff;font-weight:700}
+.rf-pills input:focus-visible+span{box-shadow:0 0 0 3px #1f6feb40}
+.rf-consent{display:flex;gap:12px;align-items:flex-start;background:#f8fafc;padding:14px;font-size:14px;line-height:1.5;border-bottom:1px solid #e6eaf0}
+.rf-consent input[type=checkbox]{width:20px;height:20px;margin-top:2px;flex:none}
+.rf-wa{align-items:center;flex-wrap:wrap}.rf .rf-wa input[type=tel]{width:200px;min-height:38px;padding:6px 10px}
+.rf-actions{display:flex;margin-top:18px}
+.rf-btn{display:inline-block;text-align:center;text-decoration:none;border-radius:6px;padding:8px 20px;font:600 14px Poppins,Inter,sans-serif;cursor:pointer;border:1px solid #000;background:#fff;color:#0e1726;box-shadow:none!important}
+.rf .rf-btn.p{background:#1f6feb!important;border-color:#000;color:#fff;box-shadow:none}
+.rf-btn:disabled{opacity:.55}
+.rf-err{color:#c22;font-weight:600;margin-top:14px}
+.rf .bad,.rf .rf-pills.bad span{border-color:#d93025!important;box-shadow:0 0 0 3px #d9302522}
+.rf-done{text-align:center;padding:30px 10px 10px}
+.rf-done .rf-h2{border:0;padding:0;font-size:26px!important}
+.rf-foot{margin-top:30px;padding-top:12px;border-top:1px solid #e6eaf0;position:relative;font-size:11.5px;color:#6b7686;line-height:1.55}
+.rf-foot:before{content:"";position:absolute;top:-1px;left:0;width:80px;height:2px;background:#1f6feb}
+.rf-foot b{display:block;color:#0e1726;font-weight:600;font-size:12px;margin-bottom:3px}
+@media(max-width:700px){.rf-in{padding:24px 18px}.rf-head{gap:16px}.rf-head img{width:64px;height:64px}.rf-h1{font-size:24px}
+.rf-boxes,.rf-rows>div,.rf-three{grid-template-columns:1fr}.rf-boxes div{border-left:0;border-top:1px solid #dbe3f1}
+.rf-pills.c4,.rf-pills.c5{grid-template-columns:repeat(2,1fr)}.rf-h1{font-size:24px!important}}
+
+.rf-page *{box-sizing:border-box}
+.rf .rf-head h1{white-space:normal;overflow-wrap:anywhere}
+.rf .rf-head p a{color:inherit;text-decoration:none}
+.rf .rf-rows{margin:0}.rf .rf-rows>div{grid-template-columns:minmax(0,34fr) minmax(0,66fr)}
+.rf .rf-rows dd{min-width:0}.rf .rf-two,.rf .rf-three{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rf select{width:100%;min-width:0;font:inherit;border:1px solid #d5dbe5;border-radius:8px;padding:10px 12px;min-height:44px;background:#fff}
+.rf input,.rf textarea{min-width:0}.rf .rf-pills span{min-height:44px}
+.rf .rf-actions{gap:12px;flex-wrap:wrap}.rf .rf-btn{min-height:46px;padding:12px 20px}
+.rf .rf-err{background:#fff5f5;border-left:4px solid #d93025;padding:14px;margin:0 0 20px;font-weight:500;outline:none}
+.rf .rf-edit{margin-top:10px}.rf .rf-help{font-size:13px;margin:18px 0 0}.rf .rf-help a{color:#1f6feb}
+.rf .rf-done p{margin:12px 0 20px}.rf .rf-done .rf-h2{margin-top:0!important}
+@media(max-width:700px){.rf .rf-two,.rf .rf-three,.rf .rf-rows>div{grid-template-columns:minmax(0,1fr)}
+.rf .rf-head{gap:16px}.rf .rf-head img{flex-shrink:0}.rf .rf-h1{font-size:24px!important}
+.rf input,.rf select,.rf textarea{font-size:16px!important}.rf .rf-btn{width:100%}}

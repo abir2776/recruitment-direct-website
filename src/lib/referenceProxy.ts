@@ -1,4 +1,4 @@
-/** Serve CallPilot's token-bound forms on rd1.co.uk. No website JobAdder OAuth. */
+/** Token-bound HTML compatibility routes and JSON API for the RD React forms. */
 const TOKEN = /^[A-Za-z0-9_-]{32}$/;
 const MAX_BODY_BYTES = 65536;
 const PRIVATE_HEADERS = {
@@ -31,15 +31,19 @@ export async function proxyReference(request: Request, parts: string[]) {
   if (!['GET', 'POST'].includes(request.method) || (asset && request.method !== 'GET')) {
     return referenceError(405, 'This request method is not supported.');
   }
+  return forwardReference(request, parts.join('/'), referenceError);
+}
+
+async function forwardReference(request: Request, path: string, failure: typeof referenceError) {
   const headers: Record<string, string> = {};
   let body: Uint8Array | undefined;
   if (request.method === 'POST') {
     const contentType = request.headers.get('Content-Type') || '';
     if (!contentType.toLowerCase().startsWith('application/x-www-form-urlencoded')) {
-      return referenceError(415, 'Please submit the reference form using its Submit button.');
+      return failure(415, 'Please submit the reference form using its Submit button.');
     }
     if (Number(request.headers.get('Content-Length') || 0) > MAX_BODY_BYTES) {
-      return referenceError(413, 'The form submission is too large. Please shorten your answers.');
+      return failure(413, 'The form submission is too large. Please shorten your answers.');
     }
     const reader = request.body?.getReader();
     const chunks: Uint8Array[] = [];
@@ -51,7 +55,7 @@ export async function proxyReference(request: Request, parts: string[]) {
         size += value.byteLength;
         if (size > MAX_BODY_BYTES) {
           await reader.cancel();
-          return referenceError(413, 'The form submission is too large. Please shorten your answers.');
+          return failure(413, 'The form submission is too large. Please shorten your answers.');
         }
         chunks.push(value);
       }
@@ -62,21 +66,21 @@ export async function proxyReference(request: Request, parts: string[]) {
     headers['Content-Type'] = contentType;
   }
   try {
-    const response = await fetch(`${backendBase()}/reference/${parts.join('/')}`, {
+    const response = await fetch(`${backendBase()}/reference/${path}`, {
       method: request.method, headers, body: body as BodyInit | undefined,
       cache: 'no-store', redirect: 'manual', signal: AbortSignal.timeout(30000),
     });
     // These forms have no redirects. Never send the browser to an upstream Location.
     if (response.status >= 300 && response.status < 400) {
       await response.body?.cancel();
-      return referenceError(502, 'The reference form is temporarily unavailable. Please try again shortly.');
+      return failure(502, 'The reference form is temporarily unavailable. Please try again shortly.');
     }
     return new Response(response.body, { status: response.status, headers: {
       ...PRIVATE_HEADERS, 'Content-Type': response.headers.get('Content-Type') || 'text/html; charset=utf-8',
     } });
   } catch {
     // A timed-out POST may already have been received. Do not replay it automatically.
-    return referenceError(503, 'We could not confirm the response. Please reopen your email link to check before submitting again.');
+    return failure(503, 'We could not confirm the response. Please reopen your email link to check before submitting again.');
   }
 }
 
@@ -86,4 +90,22 @@ export async function openReference(request: Request, kind: 'r' | 'q') {
     return referenceError(404, 'Please open the personal reference link in your email. Contact your consultant if you need a replacement link.');
   }
   return proxyReference(request, [kind, tokens[0]]);
+}
+
+
+function referenceDataError(status: number, message: string) {
+  return Response.json({ error: message }, { status, headers: PRIVATE_HEADERS });
+}
+
+export async function proxyReferenceData(request: Request, kind: string, token: string) {
+  if (!['r', 'q'].includes(kind) || !TOKEN.test(token)) {
+    return referenceDataError(404, 'This reference link is invalid. Please use the personal link in your email.');
+  }
+  if (!['GET', 'POST'].includes(request.method)) return referenceDataError(405, 'This request method is not supported.');
+  const response = await forwardReference(request, `forms/${kind}/${token}`, referenceDataError);
+  if (!(response.headers.get('Content-Type') || '').includes('application/json')) {
+    await response.body?.cancel();
+    return referenceDataError(502, 'The reference service could not confirm the result. Your entries are kept here. Check submission status before trying again.');
+  }
+  return response;
 }
