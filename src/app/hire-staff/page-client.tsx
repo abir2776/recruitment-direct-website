@@ -298,7 +298,6 @@ export default function HireStaffPage() {
 
             <div className="flex flex-wrap justify-center gap-4 max-w-4xl mx-auto">
               {[
-                "Constructionline Gold",
                 "Cyber Essentials",
                 "ISO 9001:2015",
                 "REC Membership",

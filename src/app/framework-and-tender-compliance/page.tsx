@@ -68,8 +68,6 @@ export default function FrameworkAndTenderCompliancePage() {
           <div className="flex flex-wrap gap-2.5 sm:gap-3 p-4 bg-[#f3f3f3] rounded-lg text-xs sm:text-sm text-[#282828] mb-8 font-medium">
             <span>REC Corporate Member <b>No. 00207320</b></span>
             <span className="text-slate-400">|</span>
-            <span>Constructionline Gold <b>No. 1324569</b></span>
-            <span className="text-slate-400">|</span>
             <span>Cyber Essentials <b>No. 4686a995</b></span>
             <span className="text-slate-400">|</span>
             <span>ISO 9001:2015 <b>Certificate No. GB2006088</b></span>

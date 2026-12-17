@@ -196,7 +196,7 @@ export default function Footer() {
         }
         @media (min-width: 1024px) {
           .rd-cards {
-            grid-template-columns: repeat(4, 1fr) !important;
+            grid-template-columns: repeat(3, 1fr) !important;
           }
         }
         .rd-card {
@@ -837,33 +837,6 @@ export default function Footer() {
           </div>
 
           <div className="rd-cards">
-            {/* Constructionline Gold */}
-            <div className="rd-card standard-card">
-              <div className="rd-card-logo">
-                <img loading="lazy" decoding="async"
-                  src="/assets/compliance/constructionline-gold.png"
-                  alt="Constructionline Gold"
-                  width="180"
-                  height="92"
-                />
-              </div>
-              <h3 className="no-override">Constructionline Gold</h3>
-              <p className="rd-sub">Gold Member</p>
-              <p className="rd-num">1324569</p>
-              <div className="rd-btn-wrap">
-                <a
-                  className="btn btn-secondary btn-saas"
-                  href="/certificates/constructionline-gold-1324569.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="View Certificate - Constructionline Gold (PDF)"
-                >
-                  <span>View Certificate</span>
-                  <span className="rd-btn-arrow">→</span>
-                </a>
-              </div>
-            </div>
-
             {/* Cyber Essentials */}
             <div className="rd-card standard-card">
               <div className="rd-card-logo">

@@ -6,7 +6,6 @@ const logos = [
   { src: "/images/cirrus-logo.png", alt: "Cirrus Consortium" },
   { src: "/assets/compliance/rec-member.png", alt: "REC Corporate Member" },
   { src: "/assets/compliance/cqs-iso9001.png", alt: "ISO 9001" },
-  { src: "/assets/compliance/constructionline-gold.png", alt: "Constructionline Gold" },
 ];
 
 export default function TrustTechSection() {

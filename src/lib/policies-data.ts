@@ -523,9 +523,9 @@ export const policies: PolicyItem[] = [
     category: "Legal & General",
     status: "live",
     summary:
-      "Constructionline Gold, Cyber Essentials and CQS/ISO 9001 — see the full detail on our accreditations page.",
+      "Cyber Essentials and CQS/ISO 9001 — see the full detail on our accreditations page.",
     href: "/accreditations",
-    keywords: ["constructionline", "cyber essentials", "iso 9001", "accreditations", "certifications"],
+    keywords: ["cyber essentials", "iso 9001", "accreditations", "certifications"],
   },
   {
     slug: "glaa-licence-statement",
