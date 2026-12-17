@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useParams } from "next/navigation";
 import { Loader2, MapPin, ChevronRight } from "lucide-react";
 import Link from "next/link";
@@ -37,6 +37,24 @@ export default function JobDetailsClient({ initialJob = null }: { initialJob?: J
   const [job, setJob] = useState<JobDetails | null>(initialJob);
   const [loading, setLoading] = useState<boolean>(!initialJob);
   const [error, setError] = useState<string | null>(null);
+  const heroVideo = useRef<HTMLVideoElement>(null);
+
+  // The hero video loads only after the rest of the page, so it never slows it down.
+  useEffect(() => {
+    const start = () => {
+      const v = heroVideo.current;
+      if (!v || v.src) return;
+      v.src = "/videos/rd-hiring-loop.mp4";
+      v.play().catch(() => {});
+    };
+    // Start once the page has loaded, or after 3 seconds at the latest.
+    const t = setTimeout(start, document.readyState === "complete" ? 300 : 3000);
+    window.addEventListener("load", start, { once: true });
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener("load", start);
+    };
+  }, [job]);
 
   const formatDate = (dateStr: string) => {
     try {
@@ -190,7 +208,8 @@ export default function JobDetailsClient({ initialJob = null }: { initialJob?: J
               </div>
 
               {/* Main Header Card - Styled like job-card */}
-              <div className="job-card main-header-card">
+              <div className="job-card main-header-card job-hero">
+                <div className="hero-text">
                 <div className="card-header-top">
                   <div className="job-main">
                     <h1>{getJobAdCleanTitle(job)}</h1>
@@ -244,6 +263,18 @@ export default function JobDetailsClient({ initialJob = null }: { initialJob?: J
                     <span className="pulse-dot"></span>
                     <strong>Actively Recruiting</strong>
                   </div>
+                </div>
+                </div>
+                <div className="hero-video">
+                  <video
+                    ref={heroVideo}
+                    poster="/videos/rd-hiring-loop.jpg"
+                    muted
+                    loop
+                    playsInline
+                    preload="none"
+                    aria-label="Recruitment Direct - We're hiring"
+                  />
                 </div>
               </div>
 
@@ -763,6 +794,46 @@ export default function JobDetailsClient({ initialJob = null }: { initialJob?: J
 
         .rduk-job-detail-page .contact-link:hover .contact-icon {
           color: #0A7CFF !important;
+        }
+
+
+        /* Job hero: matches the site's cards, with the RD hiring video */
+        .rduk-job-detail-page .job-hero {
+          display: grid !important;
+          grid-template-columns: 1fr 280px !important;
+          align-items: center !important;
+          gap: 32px !important;
+          background: #ffffff !important;
+          border: 1px solid #e5e5e5 !important;
+          border-top: 3px solid #2f2f2f !important;
+          border-radius: 10px !important;
+          padding: 28px 32px !important;
+          box-shadow: 0 8px 22px rgba(26, 26, 26, 0.045) !important;
+        }
+        .rduk-job-detail-page .job-hero .job-main h1 { font-size: 32px !important; letter-spacing: -0.3px !important; }
+        .rduk-job-detail-page .job-hero .card-header-bottom { margin-top: 18px !important; }
+        .rduk-job-detail-page .job-hero .actively-recruiting {
+          text-transform: none !important;
+          letter-spacing: 0 !important;
+        }
+        .rduk-job-detail-page .hero-video {
+          aspect-ratio: 1 / 1 !important;
+          width: 100% !important;
+        }
+        .rduk-job-detail-page .hero-video video {
+          width: 100% !important;
+          height: 100% !important;
+          object-fit: cover !important;
+          display: block !important;
+          background: #ffffff url("/videos/rd-hiring-loop.jpg") center / cover no-repeat !important;
+        }
+        @media (max-width: 768px) {
+          .rduk-job-detail-page .job-hero {
+            grid-template-columns: 1fr !important;
+            gap: 4px !important;
+          }
+          .rduk-job-detail-page .hero-video { order: -1 !important; width: 200px !important; margin: 0 auto !important; }
+          .rduk-job-detail-page .job-hero .job-main h1 { font-size: 24px !important; }
         }
 
         /* Mobile constraints and overrides */

@@ -1,0 +1,64 @@
+name: Deploy rd1.co.uk
+
+# Every push to main is built here first. Only a build that passes goes live.
+# Needs these repository secrets (Settings > Secrets and variables > Actions):
+#   DEPLOY_HOST      server address
+#   DEPLOY_USER      login user (usually root)
+#   DEPLOY_SSH_KEY   private SSH key for that user   (or DEPLOY_PASSWORD)
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-rd1
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci --legacy-peer-deps --no-audit --no-fund
+      - run: npm run build
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    env:
+      HAS_SECRETS: ${{ secrets.DEPLOY_HOST != '' }}
+    steps:
+      - name: Skip (server secrets not set yet)
+        if: env.HAS_SECRETS != 'true'
+        run: echo "Add DEPLOY_HOST, DEPLOY_USER and DEPLOY_SSH_KEY or DEPLOY_PASSWORD to turn on auto-deploy."
+      - name: Deploy to server
+        if: env.HAS_SECRETS == 'true'
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER || 'root' }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          password: ${{ secrets.DEPLOY_PASSWORD }}
+          command_timeout: 20m
+          script: |
+            set -euo pipefail
+            cd /var/www/recruitment-direct-website
+            PREV=$(git rev-parse HEAD)
+            git fetch origin main
+            git reset --hard origin/main
+            if npm ci --legacy-peer-deps --no-audit --no-fund && npm run build; then
+              systemctl restart rd1-website
+            else
+              echo "Build failed on the server - putting the previous version back"
+              git reset --hard "$PREV"
+              npm ci --legacy-peer-deps --no-audit --no-fund && npm run build
+              systemctl restart rd1-website
+              exit 1
+            fi
+            sleep 3
+            systemctl is-active rd1-website
+            curl -fsS -o /dev/null -w "HTTP %{http_code}\n" http://localhost:3000/
